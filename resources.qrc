@@ -1,7 +1,9 @@
-<!DOCTYPE RCC>
-<RCC version="1.0">
+<RCC>
     <qresource prefix="/styles">
         <file>style-dark.qss</file>
         <file>style-light.qss</file>
+    </qresource>
+    <qresource prefix="/assets">
+        <file>assets/Diley-Waves-Orange.webp</file>
     </qresource>
 </RCC>

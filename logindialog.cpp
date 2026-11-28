@@ -1,6 +1,7 @@
 #include "logindialog.h"
 #include "database.h"
 #include "ui_logindialog.h"
+#include <QLineEdit>
 #include <QMessageBox>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -11,6 +12,15 @@ LoginDialog::LoginDialog(QWidget *parent)
 }
 
 LoginDialog::~LoginDialog() { delete ui; }
+
+void LoginDialog::on_btnTogglePassword_clicked() {
+  const bool showPassword = ui->linePassword->echoMode() == QLineEdit::Password;
+
+  ui->linePassword->setEchoMode(showPassword ? QLineEdit::Normal
+                                             : QLineEdit::Password);
+
+  ui->btnTogglePassword->setText(showPassword ? tr(" ") : tr("󰈈 "));
+}
 
 void LoginDialog::on_btnIngresar_clicked() {
   QString usuario = ui->lineUsuario->text().trimmed();

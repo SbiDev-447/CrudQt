@@ -1,43 +1,3 @@
-/* ==========================================================================
-   CrudQt — Tema Gruvbox light (oficial)
-   --------------------------------------------------------------------------
-   Paleta oficial de Gruvbox (light). Los valores coinciden con los de la
-   QPalette de theme.cpp para que Fusion y el QSS pinten lo mismo.
-  (style-dark.qss comparte esta estructura selector a selector)
-
-      Fondos   bg0 #fbf1c7  bg1 #ebdbb2  bg2 #d5c4a1  bg3 #bdae93
-      Texto    fg0 #282828  fg1 #3c3836  fg2 #504945  gray #928374
-      Acentos  red #cc241d  green #79740e  yellow #d79921  blue #458588
-               purple #b16286  aqua #689d6a  orange #d65d0e
-
-    Los colores derivados se calculan mezclando con los tonos base:
-      bg2 +50% hacia bg3        -> #c9b99a  (hover de botón/header)
-      bg2 -50% hacia bg1        -> #cab898  (pressed de botón)
-      yellow -12% hacia fg0     -> #c28b22  (hover de botón primario)
-      yellow -15% hacia fg0     -> #bd8822  (pressed de botón primario)
-      yellow -25% hacia fg0     -> #ab7d23  (borde del botón primario)
-
-    Criterio de contraste (WCAG 2.1, texto normal >= 4.5:1, componentes >= 3:1):
-      fg1 sobre bg0 -> 10.2:1   fg1 sobre bg1 ->  8.5:1  fg1 sobre bg2 -> 6.8:1
-      fg2 sobre bg0 ->  7.8:1   fg2 sobre bg1 ->  6.4:1
-      fg0 sobre yellow -> 5.9:1 (botón primario) <-- texto OSCURO: con bg0
-               sobre yellow solo se llega a 2.2:1, el amarillo claro no admite
-               texto claro
-      fg0 sobre bg3 ->  6.8:1  <-- selección de fila (y de item de menú)
-      fg0 sobre aqua -> 4.7:1   <-- selección de texto (QPalette Highlight)
-
-    Desviaciones respecto al dark, todas medidas (no de estructura):
-      - Texto atenuado legible: fg2 (#504945, 7.8:1) en vez del gray oficial
-        (#928374, 3.2:1) en QTabBar y QStatusBar; el gray se queda solo para
-        estados deshabilitados y placeholders, exentos de WCAG.
-      - Bordes que delimitan un control: gray #928374 en vez de bg3 #bdae93,
-        porque bg3 sobre un fondo claro solo da 1.9:1 (WCAG 1.4.11 pide 3:1).
-      - Foco: blue #458588 (3.1:1 sobre el campo) en vez de aqua #689d6a, que
-        en light se queda en 2.3:1 sobre el campo.
-      - Casilla marcada y barra de progreso: green #79740e (3.6:1 sobre el
-        campo), porque el yellow claro no se distingue de su propio fondo.
-    ========================================================================== */
-
 /* --------------------------------------------------------------------------
    Base
    -------------------------------------------------------------------------- */
@@ -83,7 +43,7 @@ QPushButton {
     background-color: #d5c4a1;
     color: #3c3836;
     border: 1px solid #928374;
-    border-radius: 3px;
+    border-radius: 12px;
     padding: 6px 14px;
 }
 
@@ -106,26 +66,20 @@ QPushButton:default {
     border-color: #504945;
 }
 
-/* Deshabilitado: se apaga el fondo y el texto se atenúa a gray (exento de
-   WCAG por ser estado deshabilitado). */
+/* Deshabilitado: se apaga el fondo y el texto se atenúa a gray). */
 QPushButton:disabled {
     background-color: #ebdbb2;
     color: #928374;
     border-color: #d5c4a1;
 }
 
-/* Botones primarios de acción: el sello Gruvbox, amarillo con texto oscuro
-   (fg0 sobre yellow = 5.9:1; con bg0 solo daría 2.2:1). El borde va más
-   oscurecido porque el yellow solo llega a 2.2:1 contra el fondo de la
-   ventana y el botón necesita un contorno visible (WCAG 1.4.11).
-   La especificidad del selector por nombre (#) gana sobre QPushButton. */
+/* Botones Primarios */
 #btnIngresar,
 #btnGuardar,
 #btnAgregar {
     background-color: #d79921;
     color: #282828;
     border: 1px solid #ab7d23;
-    font-weight: bold;
 }
 
 #btnIngresar:hover,
@@ -175,9 +129,9 @@ QTextEdit {
     background-color: #ebdbb2;
     color: #282828;
     border: 1px solid #928374;
-    border-radius: 3px;
+    border-radius: 10px;
     padding: 5px 8px;
-    selection-background-color: #689d6a;
+    selection-background-color: #A9C7AA;
     selection-color: #282828;
 }
 
@@ -266,8 +220,6 @@ QTableWidget {
     color: #282828;
     border: 1px solid #928374;
     gridline-color: #ebdbb2;
-    /* bg3 como fondo de selección: fg0 sobre bg3 da 6.8:1, sobre blue solo
-       3.5:1. */
     selection-background-color: #bdae93;
     selection-color: #282828;
 }
@@ -284,8 +236,6 @@ QTableWidget::item:selected {
     color: #282828;
 }
 
-/* Fila seleccionada con la vista sin foco: se atenúa pero sigue legible
-   (fg0 sobre bg2 = 8.6:1). */
 QTableView::item:selected:!active,
 QTableWidget::item:selected:!active {
     background-color: #d5c4a1;

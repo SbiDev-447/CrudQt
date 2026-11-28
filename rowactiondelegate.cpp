@@ -62,9 +62,6 @@ bool RowActionDelegate::editorEvent(QEvent *event, QAbstractItemModel *model,
     return false;
   }
 
-  // La vista no entrega State_Selected en editorEvent: se consulta la fila
-  // seleccionada directamente. En la práctica el clic ya seleccionó la fila,
-  // pero la comprobación protege el caso de que la selección se haya movido.
   const auto *vista = qobject_cast<const QAbstractItemView *>(parent());
   if (!vista || !vista->selectionModel() ||
       !vista->selectionModel()->isRowSelected(index.row(), index.parent())) {

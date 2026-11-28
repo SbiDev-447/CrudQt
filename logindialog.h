@@ -17,6 +17,7 @@ public:
 private slots:
   void on_btnIngresar_clicked();
   void on_btnCancelar_clicked();
+  void on_btnTogglePassword_clicked();
 
 private:
   Ui::LoginDialog *ui;

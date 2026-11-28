@@ -10,6 +10,12 @@
     <height>360</height>
    </rect>
   </property>
+  <property name="font">
+   <font>
+    <pointsize>12</pointsize>
+    <bold>false</bold>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>Agregar estudiante</string>
   </property>
@@ -130,6 +136,11 @@
            <string>2</string>
           </property>
          </item>
+         <item>
+          <property name="text">
+           <string>3</string>
+          </property>
+         </item>
         </widget>
        </item>
        <item row="5" column="0">
@@ -161,11 +172,6 @@
            <string>D</string>
           </property>
          </item>
-         <item>
-          <property name="text">
-           <string>E</string>
-          </property>
-         </item>
         </widget>
        </item>
        <item row="6" column="0">
@@ -177,16 +183,6 @@
        </item>
        <item row="6" column="1">
         <layout class="QHBoxLayout" name="calificacionLayout">
-         <item>
-          <widget class="QCheckBox" name="checkSinCalificar">
-           <property name="text">
-            <string>Sin calificar</string>
-           </property>
-           <property name="checked">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
          <item>
           <widget class="QDoubleSpinBox" name="spinCalificacion">
            <property name="enabled">
@@ -203,6 +199,16 @@
            </property>
            <property name="value">
             <double>0.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="checkSinCalificar">
+           <property name="text">
+            <string>Sin calificar</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
            </property>
           </widget>
          </item>
@@ -299,18 +305,17 @@
    </item>
   </layout>
  </widget>
-<resources/>
-  <connections/>
-  <tabstops>
-   <tabstop>lineNombre</tabstop>
-   <tabstop>lineApellido</tabstop>
-   <tabstop>lineCedula</tabstop>
-   <tabstop>comboBoxTrayecto</tabstop>
-   <tabstop>comboBoxTramo</tabstop>
-   <tabstop>comboBoxSeccion</tabstop>
-   <tabstop>checkSinCalificar</tabstop>
-   <tabstop>spinCalificacion</tabstop>
-   <tabstop>btnGuardar</tabstop>
-   <tabstop>btnCancelar</tabstop>
-  </tabstops>
+ <tabstops>
+  <tabstop>lineNombre</tabstop>
+  <tabstop>lineApellido</tabstop>
+  <tabstop>lineCedula</tabstop>
+  <tabstop>comboBoxTrayecto</tabstop>
+  <tabstop>comboBoxTramo</tabstop>
+  <tabstop>comboBoxSeccion</tabstop>
+  <tabstop>spinCalificacion</tabstop>
+  <tabstop>btnGuardar</tabstop>
+  <tabstop>btnCancelar</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
 </ui>
